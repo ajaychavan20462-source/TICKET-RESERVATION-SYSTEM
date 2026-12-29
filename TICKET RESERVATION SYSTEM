@@ -1,0 +1,88 @@
+#include <stdio.h>
+#include <string.h>
+
+#define SIZE 5
+#define NAME_LEN 50
+
+char queue[SIZE][NAME_LEN];
+int front = -1, rear = -1;
+
+void bookTicket(void) {
+    char name[NAME_LEN];
+
+    if ((rear + 1) % SIZE == front) {
+        printf("Booking queue is full!\\n");
+        return;
+    }
+
+    printf("Enter customer name: ");
+    scanf(" %49[^\\n]", name);
+
+    if (front == -1)
+        front = 0;
+
+    rear = (rear + 1) % SIZE;
+    strcpy(queue[rear], name);
+
+    printf("Booking request added for %s.\\n", name);
+}
+
+void processTicket(void) {
+    if (front == -1) {
+        printf("No booking requests to process!\\n");
+        return;
+    }
+
+    printf("Booking processed for: %s\\n", queue[front]);
+
+    if (front == rear) {
+        front = rear = -1;
+    } else {
+        front = (front + 1) % SIZE;
+    }
+}
+
+void displayQueue(void) {
+    int i;
+
+    if (front == -1) {
+        printf("No pending booking requests.\\n");
+        return;
+    }
+
+    printf("Pending booking requests:\\n");
+    i = front;
+
+    while (1) {
+        printf("%s\\n", queue[i]);
+
+        if (i == rear)
+            break;
+
+        i = (i + 1) % SIZE;
+    }
+}
+
+int main(void) {
+    int choice;
+
+    do {
+        printf("\\n--- TICKET RESERVATION SYSTEM ---\\n");
+        printf("1. Add booking request\\n");
+        printf("2. Process booking request\\n");
+        printf("3. Display pending requests\\n");
+        printf("4. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: bookTicket(); break;
+            case 2: processTicket(); break;
+            case 3: displayQueue(); break;
+            case 4: printf("Exiting system.\\n"); break;
+            default: printf("Invalid choice! Try again.\\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}
